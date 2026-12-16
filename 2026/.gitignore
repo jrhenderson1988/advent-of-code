@@ -1,4 +1,4 @@
-inputs/
+inputs/*.txt
 .clj-kondo/
 .cpcache/
 .lsp/
