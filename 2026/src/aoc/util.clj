@@ -1,9 +1,13 @@
-(ns aoc.util)
+(ns aoc.util
+  (:require [clojure.string :as str]))
 
 (defn read-file [path]
   (try
     (slurp path)
     (catch Exception _ nil)))
+
+(defn lines [value]
+  (str/split-lines value))
 
 (defn fatal [error]
   (do

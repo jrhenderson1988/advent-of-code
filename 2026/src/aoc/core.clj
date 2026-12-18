@@ -6,9 +6,16 @@
     (str "0" day)
     (str "" day)))
 
+(defn run-part [day part input]
+  (let [f (requiring-resolve (symbol (str "aoc.day" (zero-pad day) "/part" part)))]
+    (let [result (f input)]
+      (println "Part" part ":" result))))
+
 (defn run-day [day input]
-  (let [f (requiring-resolve (symbol (str "aoc.day" (zero-pad day) "/run")))]
-    (f input)))
+  (do
+    (println "===" "Day" day "===")
+    (run-part day 1 input)
+    (run-part day 2 input)))
 
 (defn run [day]
   (let
