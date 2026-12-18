@@ -7,7 +7,7 @@
     (catch Exception _ nil)))
 
 (defn lines [value]
-  (str/split-lines value))
+  (map str/trim (str/split-lines (str/trim value))))
 
 (defn fatal [error]
   (do

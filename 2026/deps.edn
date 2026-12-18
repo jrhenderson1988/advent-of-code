@@ -1,5 +1,6 @@
-{:paths ["src"]
+{:paths ["src", "test"]
  :aliases
  {:run {:main-opts ["-m" "aoc.core"]}
   :format {:extra-deps {cljfmt/cljfmt {:mvn/version "0.9.2"}}
-            :main-opts ["-m" "cljfmt.main"]}}}
+            :main-opts ["-m" "cljfmt.main"]}
+  :test {:main-opts ["-m" "aoc.test-runner"]}}}
