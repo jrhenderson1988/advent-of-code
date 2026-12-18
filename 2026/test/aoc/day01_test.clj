@@ -28,3 +28,6 @@
 
 (deftest part1-test
   (is (= 186276 (day01/part1 sample-input))))
+
+(deftest part2-test
+  (is (= 193050 (day01/part2 sample-input))))

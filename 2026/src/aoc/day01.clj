@@ -23,4 +23,14 @@
            (occurrences
             (int-per-line input))))))))
 
-(defn part2 [input] nil)
+(defn part2 [input]
+  (reduce
+   *
+   (map first
+        (take
+         3
+         (sort-by
+          second
+          (seq
+           (occurrences
+            (int-per-line input))))))))
