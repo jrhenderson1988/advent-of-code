@@ -11,3 +11,4 @@ Written in a different language each year:
 - 2023 - Java
 - 2024 - Ruby
 - 2025 - Groovy
+- 2026 - Clojure
