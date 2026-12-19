@@ -2,9 +2,10 @@
   (:require [clojure.string :as str]))
 
 (defn read-file [path]
-  (try
-    (slurp path)
-    (catch Exception _ nil)))
+  (str/trim
+   (try
+     (slurp path)
+     (catch Exception _ nil))))
 
 (defn lines [value]
   (map str/trim (str/split-lines (str/trim value))))
