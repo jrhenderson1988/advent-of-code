@@ -48,7 +48,7 @@
      (reduce
       (fn [acc _]
         (let [[curr, dist, counts] acc
-              [furthest, furthest-count] (apply max-key (fn [item] (distance-between curr (first item))) counts)
+              [furthest, furthest-count] (apply max-key #(distance-between curr (first %)) counts)
               furthest-dist (distance-between curr furthest)
               new-dist (+ dist (+ furthest-dist (* (- furthest-count 1) 6)))
               new-counts (disj counts [furthest furthest-count])]
