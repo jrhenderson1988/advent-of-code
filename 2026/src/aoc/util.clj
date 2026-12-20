@@ -10,6 +10,9 @@
 (defn lines [value]
   (map str/trim (str/split-lines (str/trim value))))
 
+(defn grid-points [height width]
+  (mapcat (fn [y] (map (fn [x] [y x]) (range width))) (range height)))
+
 (defn fatal [error]
   (do
     (binding [*out* *err*]
