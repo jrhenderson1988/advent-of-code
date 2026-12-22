@@ -2,7 +2,7 @@
   (:require [clojure.test :refer [deftest is]]
             [aoc.day03 :as day03]))
 
-(def one-square-a
+(def input-a
   "
 #...#
 .....
@@ -10,7 +10,7 @@
 .....
 #...#")
 
-(def one-square-b
+(def input-b
   "
 .#..#  
 .....
@@ -18,7 +18,7 @@
 .#..#
 .....")
 
-(def one-square-c
+(def input-c
   "
 .....
 .....
@@ -26,7 +26,7 @@
 .##..
 .....")
 
-(def one-square-d
+(def input-d
   "
 #.###
 .##.#
@@ -34,21 +34,21 @@
 .#.#.
 .##.#")
 
-(def two-square-a
+(def input-e
   "
 #..#
 .##.
 .##.
 #..#")
 
-(def two-square-b
+(def input-f
   "
 #...#
 .....
 ..#.#
 .....
 #.#.#")
-(def two-square-c
+(def input-g
   "
 #...#..
 .......
@@ -58,7 +58,7 @@
 .......
 ..#...#")
 
-(def two-square-d
+(def input-h
   "
 .##..
 .##.#
@@ -66,7 +66,7 @@
 #.##.
 ..##.")
 
-(def five-square
+(def input-i
   "
 #.#.#
 .....
@@ -74,7 +74,7 @@
 .....
 #.#.#")
 
-(def thirty-square
+(def input-j
   "
 #####
 #####
@@ -82,14 +82,101 @@
 #####
 #####")
 
+(def input-k
+  "
+.#...
+....#
+.....
+#....
+...#.")
+
+(def input-l
+  "
+..#..
+.....
+#...#
+.....
+..#..")
+
+(def input-m
+  "
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....")
+
+(def input-n
+  "
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#")
+
+(def input-o
+  "
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..")
+
+(def input-p
+  "
+#.###
+.##.#
+##.##
+.#.#.
+.##.#")
+
+(def input-q
+  "
+#######
+#######
+#######
+#######
+#######
+#######
+#######")
+
 (deftest part1-test
-  (is (= 1 (day03/part1 one-square-a)))
-  (is (= 1 (day03/part1 one-square-b)))
-  (is (= 1 (day03/part1 one-square-c)))
-  (is (= 1 (day03/part1 one-square-d)))
-  (is (= 2 (day03/part1 two-square-a)))
-  (is (= 2 (day03/part1 two-square-b)))
-  (is (= 2 (day03/part1 two-square-c)))
-  (is (= 2 (day03/part1 two-square-d)))
-  (is (= 5 (day03/part1 five-square)))
-  (is (= 30 (day03/part1 thirty-square))))
+  (is (= 1 (day03/part1 input-a)))
+  (is (= 1 (day03/part1 input-b)))
+  (is (= 1 (day03/part1 input-c)))
+  (is (= 1 (day03/part1 input-d)))
+  (is (= 2 (day03/part1 input-e)))
+  (is (= 2 (day03/part1 input-f)))
+  (is (= 2 (day03/part1 input-g)))
+  (is (= 2 (day03/part1 input-h)))
+  (is (= 5 (day03/part1 input-i)))
+  (is (= 30 (day03/part1 input-j))))
+
+(deftest part2-test
+  (is (= 1 (day03/part2 input-a)))
+  (is (= 1 (day03/part2 input-k)))
+  (is (= 1 (day03/part2 input-l)))
+  (is (= 1 (day03/part2 input-m)))
+  (is (= 6 (day03/part2 input-n)))
+  (is (= 6 (day03/part2 input-o)))
+  (is (= 5 (day03/part2 input-p)))
+  (is (= 196 (day03/part2 input-q))))
+
+  ;; .X.#.  .X#..
+  ;; .....  .#.#.
+  ;; .#.#.  ..#..
+  ;; .....  .....
+
+  ;; size = 3 (point = (1, 0))
+  ;; .#..#.  .X#...  .X.#..
+  ;; ......  ....#.  .#....
+  ;; ......  .#....  ....#.
+  ;; .#..#.  ...#..  ..#...
+  ;; ......  ......  ......
+  ;;          rot=1   rot=2
