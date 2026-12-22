@@ -24,10 +24,14 @@
 (defn shortest-sequence [line]
   (first (filter #(valid-prefix-size? line %) (range 1 (+ 1 (count line))))))
 
+(defn join-lines [lines]
+  (str/join lines))
+
 (defn part1 [input]
   (reduce + (map #(shortest-sequence %) (util/lines input))))
 
-(defn part2 [input] nil)
+(defn part2 [input]
+  (shortest-sequence (join-lines (util/lines input))))
 
 ;;;;;;; APPROACH
 ;; N = start with 1 and go up to len(size of input)
