@@ -7,5 +7,5 @@
 (deftest part1-test
   (is (= 4268 (day05/part1 sample-input))))
 
-;; (deftest part2-test
-;;   (is (= 16 (day05/part2 sample-input2))))
+(deftest part2-test
+  (is (= 35332647 (day05/part2 sample-input))))
