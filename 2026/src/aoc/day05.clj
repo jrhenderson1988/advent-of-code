@@ -54,11 +54,7 @@
            values))))
 
 (defn calculate-result [buttons]
-  (do
-    ;; (print buttons "->"))
-    (let [result (reduce (fn [acc btn] (apply-button acc btn)) 0 buttons)]
-    ;; (println result)
-      result)))
+  (reduce (fn [acc btn] (apply-button acc btn)) 0 buttons))
 
 (defn parse-unary-op [s prefix]
   (to-int (str/replace s prefix "")))
