@@ -13,6 +13,8 @@
 (defn grid-points [height width]
   (mapcat (fn [y] (map (fn [x] [y x]) (range width))) (range height)))
 
+(defn to-int [s] (Integer/parseInt s))
+
 (defn fatal [error]
   (do
     (binding [*out* *err*]
