@@ -15,4 +15,4 @@
   (is (= 6 (day06/part1 sample-input))))
 
 (deftest part2-test
-  (is (= [12 22] (day06/part2-target sample-input [11 20] [10 22] [12 20] 7))))
+  (is (= "12,22" (day06/part2-target sample-input [11 20] [10 22] [12 20] 7))))

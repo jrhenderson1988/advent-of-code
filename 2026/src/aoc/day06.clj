@@ -89,12 +89,6 @@
         width (count top-line)
         height (count left-line)
         line-above (drop-last (rest top-line))
-        ;;
-    ;; (println line-above)
-    ;; (println (map (fn [n] (get connections n)) line-above))
-    ;; (println coords)
-    ;; (println (map (fn [n] (unmapped-neighbour n coords connections)) line-above))
-
         coords (loop [[coords line] [coords line-above]]
                  (if (= (count coords) (count connections))
                    coords
@@ -107,18 +101,11 @@
                                              node (nth new-line i)
                                              [above-x above-y] (get acc node-above)
                                              new-coord [above-x (+ 1 above-y)]]
-                                        ;;  (println "node" node "above" node-above "above coords" above-x "," above-y "new coord" new-coord "mapped" (keys acc))
                                          (assoc acc node new-coord)))
                                      coords
                                      (range 0 (count new-line)))]
-                    ;;  (println new-line)
-                    ;;  (println "line" line "new-line" new-line "coords count" (count coords) "conn count" (count connections))
-                     (recur [new-coords new-line]))))
+                     (recur [new-coords new-line]))))]
 
-;; note - we need to keep track of the numbers of each line as we go down
-        ;; go along top line, get its only unmapped neighbour, and that gives us our next line down
-        ;; we map coordinates as we go
-        ]
     coords))
 
 (defn fill-edge-coordinates [top-left top-right bottom-left bottom-right connections]
@@ -142,11 +129,6 @@
    bottom-left
    bottom-right
    connections))
-
-;; rotate
-;; transform / move
-;; flip
-;; lined-up-with-targets?
 
 (defn lined-up? [coords id1-target id2-target id3-target]
   (and
@@ -185,23 +167,11 @@
         delta-x (- target-x id1-x)
         delta-y (- target-y id1-y)
         transformed-and-moved (move transformed delta-x delta-y)]
-    ;; (println transformed-and-moved)
     transformed-and-moved))
 
 (defn orient [coords id1-target id2-target id3-target]
   (let [transformations [[false 0] [false 1] [false 2] [false 3] [true 0] [true 1] [true 2] [true 3]]]
-    (first (filter #(lined-up? % id1-target id2-target id3-target) (map #(transform coords % id1-target) transformations))))
-  ;; transform to align with 1:
-  ;; apply the following transformations and check if all targets match
-    ;; rotate 90 
-    ;; rotate 180
-    ;; rotate 270
-    ;; flip && no rotation
-    ;; flip && rotate 90
-    ;; flip && rotate 180
-    ;; flip && rotate 270
-  ;; once we have a matching transform
-  )
+    (first (filter #(lined-up? % id1-target id2-target id3-target) (map #(transform coords % id1-target) transformations)))))
 
 (defn all-neighbours [nodes connections]
   (reduce sets/union (map (fn [n] (get connections n)) nodes)))
@@ -228,6 +198,8 @@
 
 (defn parse-input [input]
   (map (fn [line] (parse-line line)) (util/lines input)))
+
+(defn format-coords [[x y]] (str x "," y))
 
 ;; --- approach
 ;; (explore) search from each corner to find the shortest distance to every point
@@ -265,16 +237,8 @@
           [bottom-left top-right] (find-connected-corners top-left connections)
           bottom-right (last (sets/difference (set corners) #{top-left top-right bottom-left}))
           coords (map-coords top-left top-right bottom-left bottom-right connections)
-          oriented (orient coords id1-coord id2-coord id3-coord)
-
-          ;;
-          ]
-      ;; (println top-left top-right bottom-left bottom-right)
-      ;; (println (rotate coords 0))
-      ;; (println (rotate coords 1))
-      ;; (println "---" (get oriented target-id))
-      ;;
-      (get oriented target-id))))
+          oriented (orient coords id1-coord id2-coord id3-coord)]
+      (format-coords (get oriented target-id)))))
 
 ;; 4--9--2
 ;; |  |  |
