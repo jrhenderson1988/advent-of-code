@@ -28,9 +28,6 @@
       :from (resolve-from (vec args) instructions)
       nil)))
 
-(defn find-shovel [instructions]
-  (resolve-id "SHOVEL" instructions))
-
 (defn parse-at [rest]
   (let [[_ x y] (vec (re-matches #"at (\d+),(\d+)" rest))]
     [:at (util/to-int x) (util/to-int y)]))
@@ -57,7 +54,12 @@
   (into {} (map parse-line (util/lines input))))
 
 (defn part1 [input]
-  (let [[x y] (find-shovel (parse-input input))]
+  (let [[x y] (resolve-id "SHOVEL" (parse-input input))]
     (str x "," y)))
 
-(defn part2 [input] nil)
+;; Looks to be some form of maths voodoo going on. X isn't a value defined in the input
+;; as having instructions on how to find it, but it does appear in the input as an 
+;; argument. To find X we're probably going to have to find out other values and look to
+;; sub them in and infer it. Starting to feel like some sort of algebra or SAT solving 
+;; is needed here. Too much maths for me for now.
+(defn part2 [input] "TODO")
